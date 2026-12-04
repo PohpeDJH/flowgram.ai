@@ -196,7 +196,7 @@ export class FlowExportImageService implements IFlowExportImageService {
       const linesLayer = window.document
         .querySelector('.gedit-flow-lines-layer')
         ?.cloneNode(true) as HTMLElement;
-      this.handleLines(linesLayer, width, height);
+      this.handleLines(linesLayer, width, height, x, y);
       cloned.appendChild(linesLayer);
       this.handleCanvas(cloned, width, height, options);
     }
@@ -210,13 +210,13 @@ export class FlowExportImageService implements IFlowExportImageService {
   }
 
   // 处理画布
-  private handleLines(cloned: HTMLElement, width: number, height: number) {
+  private handleLines(cloned: HTMLElement, width: number, height: number, x: number, y: number) {
     cloned.style.position = 'absolute';
     cloned.style.width = `${width}px`;
     cloned.style.height = `${height}px`;
-    cloned.style.left = `${width / 2 - PADDING_X}px`;
-    cloned.style.top = `${PADDING_Y}px`;
-    cloned.style.transform = 'none';
+    cloned.style.left = '0';
+    cloned.style.top = '0';
+    this.handlePosition(cloned, x, y);
     cloned.style.backgroundColor = 'transparent';
     cloned.querySelector('.flow-lines-container')!.setAttribute('viewBox', `0 0 1000 1000`);
   }
